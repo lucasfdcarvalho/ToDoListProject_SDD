@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <header class="panel__header">
+          <p class="eyebrow">Organize seu dia</p>
+          <h1>To-Do List</h1>
+          <p class="panel__description">
+            Cadastre tarefas, acompanhe o que ja foi feito e mantenha seu foco.
+          </p>
+        </header>
+
+        <form class="task-form" data-testid="task-form">
+          <label class="task-form__label" for="task-input">Nova tarefa</label>
+          <div class="task-form__controls">
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="Ex.: Revisar estudos de JavaScript"
+              autocomplete="off"
+              data-testid="task-input"
+            />
+            <select id="task-priority" name="priority" data-testid="task-priority">
+              <option value="low">Baixa</option>
+              <option value="medium" selected>Media</option>
+              <option value="high">Alta</option>
+            </select>
+            <button type="submit" data-testid="task-submit">Cadastrar</button>
+          </div>
+          <p class="task-form__error" data-testid="task-error" aria-live="polite"></p>
+        </form>
+
+        <section class="task-list-section" aria-labelledby="task-list-title">
+          <div class="task-list-section__header">
+            <h2 id="task-list-title">Tarefas</h2>
+            <span class="task-counter" data-testid="task-counter">0 itens</span>
+          </div>
+          <div class="task-filters" data-testid="task-filters">
+            <button type="button" class="filter-button filter-button--active" data-filter="all" aria-pressed="true" data-testid="filter-all">
+              Todas
+            </button>
+            <button type="button" class="filter-button" data-filter="pending" aria-pressed="false" data-testid="filter-pending">
+              Pendentes
+            </button>
+            <button type="button" class="filter-button" data-filter="completed" aria-pressed="false" data-testid="filter-completed">
+              Concluidas
+            </button>
+          </div>
+          <ul class="task-list" data-testid="task-list"></ul>
+          <p class="task-list__empty" data-testid="empty-state">
+            Nenhuma tarefa cadastrada ate o momento.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
